@@ -55,3 +55,17 @@ position and accepts an event fee as an input. Tests include early settlement,
 partial assignment followed by expiration, and invalid event rejection. The
 shared replay still needs to supply confirmed event decisions and integrate
 these transitions with portfolio accounting and risk monitoring.
+
+## Hedge timing environment
+
+`hedge_environment.py` defines an adapter for fixed-entry, fixed-exit episodes.
+The policy can hold or submit a hedge request when the simulator allows it.
+The simulator owns position sizing, order processing, risk decisions, and net
+equity. Reward is the change in net equity in dollars, including any scheduled
+exit on the final transition. The adapter uses a seed supplied at reset and
+validates timestamps and action masks. The simulator must establish point-in-time
+provenance for all observations it supplies.
+
+The adapter is tested with a synthetic simulator response fixture. Integrating
+a validated shared simulator implementation and historical data is required
+before training.
