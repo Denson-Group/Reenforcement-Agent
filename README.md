@@ -69,3 +69,22 @@ provenance for all observations it supplies.
 The adapter is tested with a synthetic simulator response fixture. Integrating
 a validated shared simulator implementation and historical data is required
 before training.
+
+## LEAN backtest entry point
+
+`lean_spy/main.py` runs the fixed-band comparison strategy inside QuantConnect
+LEAN. It uses minute SPY and equity-option quotes, opens one same-strike call
+and put at the nearest eligible expiry, hedges with shares, and requests exit
+15 minutes before market close. Defaults are a December 2, 2026 session, a
+1–7 day expiry window, and a 100-share position limit for this LEAN baseline.
+Fees use the existing Q4 2026 tastytrade schedule with quote-based estimates.
+LEAN owns orders, fills, and portfolio accounting.
+
+Create a Python project in a configured LEAN CLI workspace. Copy
+`lean_spy/main.py` as the project's `main.py`, and copy
+`baseline_policies.py`, `synthetic_risk.py`, and `synthetic_trade.py` beside it.
+Load SPY share and option data in LEAN's historical data format, then run
+`lean backtest <project-name>` from that workspace. ThetaData ingestion and
+conversion are separate. The hedge-or-wait Python adapter still needs a
+step-wise episode bridge for training. Validate fills and final cash against
+the synthetic accounting checks before treating LEAN as the common simulator.
